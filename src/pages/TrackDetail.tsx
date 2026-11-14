@@ -134,9 +134,13 @@ export default function TrackDetail() {
               <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
                 {track.title}
               </h1>
-              <p className="text-sm sm:text-base text-white/70 mt-1">
-                {artist?.displayName || track.userName || 'Zheavenzy'}
-              </p>
+              <Link
+                to={`/artiest/${artist?.id || track.userId}`}
+                className="text-sm sm:text-base text-[#D4AF37] hover:underline mt-1 inline-flex items-center gap-1.5 font-semibold"
+              >
+                <span>{artist?.displayName || track.userName || 'Zheavenzy'}</span>
+                {artist?.verified && <span className="text-xs" title="Geverifieerd">✓</span>}
+              </Link>
 
               <div className="flex items-center gap-4 text-xs text-white/50 mt-3 font-mono">
                 <span className="flex items-center gap-1">

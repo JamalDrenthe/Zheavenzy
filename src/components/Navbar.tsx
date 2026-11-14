@@ -16,7 +16,7 @@ const navItems: NavItem[] = [
     label: 'Diensten',
     children: [
       { href: '/diensten', label: 'Alle Diensten', desc: 'Compleet overzicht van het platform' },
-      { href: '/diensten/artiesten', label: 'Voor Artiesten', desc: 'Tools & begeleiding voor je carrière' },
+      { href: '/diensten/artiesten', label: 'Artiesten & Roster', desc: 'Het 12-koppig collectief & artiestenbegeleiding' },
       { href: '/diensten/studio', label: 'Studio & Mastering', desc: 'Boek studio\'s en sound engineers' },
       { href: '/diensten/marketing', label: 'Marketing & Groei', desc: 'Playlisting, SEO & campagnes' },
       { href: '/diensten/events', label: 'Events & Boekingen', desc: 'Regionale podia en live-kansen' },

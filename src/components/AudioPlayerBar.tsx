@@ -145,9 +145,12 @@ export function AudioPlayerBar() {
               >
                 {currentTrack.title}
               </Link>
-              <span className="text-[11px] sm:text-xs text-white/50 truncate block mt-0.5">
+              <Link
+                to={`/artiest/${artist?.id || currentTrack.userId}`}
+                className="text-[11px] sm:text-xs text-white/50 hover:text-[#D4AF37] hover:underline truncate block mt-0.5"
+              >
                 {artist?.displayName || currentTrack.userName || 'Zheavenzy Artiest'}
-              </span>
+              </Link>
             </div>
             <Button
               variant="ghost"

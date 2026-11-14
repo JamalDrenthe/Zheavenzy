@@ -336,9 +336,12 @@ export default function MuziekApp() {
                         >
                           {track.title}
                         </Link>
-                        <p className="text-xs text-white/50 truncate">
+                        <Link
+                          to={`/artiest/${artist?.id || track.userId}`}
+                          className="text-xs text-white/50 hover:text-[#D4AF37] hover:underline truncate block"
+                        >
                           {artist?.displayName || track.userName || 'Zheavenzy'}
-                        </p>
+                        </Link>
                       </div>
                     </div>
 
@@ -472,25 +475,38 @@ export default function MuziekApp() {
           <TabsContent value="artists" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {zheavenzyArtists.map((artist) => {
               const artistTracks = tracks.filter((t) => t.userId === artist.id);
+              const isClaimable = !artist.isClaimed && (artist.verificationStatus === 'unverified' || !artist.verified);
+
               return (
                 <div
                   key={artist.id}
-                  className="p-6 rounded-3xl bg-neutral-900/60 border border-white/10 hover:border-[#D4AF37]/50 transition-all group flex flex-col justify-between"
+                  className="p-6 rounded-3xl bg-neutral-900/60 border border-white/10 hover:border-[#D4AF37]/50 transition-all group flex flex-col justify-between relative"
                 >
                   <div>
                     <div className="flex items-center gap-4 mb-4">
-                      <div className="w-16 h-16 rounded-2xl overflow-hidden ring-1 ring-white/20 group-hover:ring-[#D4AF37] transition-all bg-black/60 flex items-center justify-center flex-shrink-0">
+                      <Link
+                        to={`/artiest/${artist.id}`}
+                        className="w-16 h-16 rounded-2xl overflow-hidden ring-1 ring-white/20 group-hover:ring-[#D4AF37] transition-all bg-black/60 flex items-center justify-center shrink-0 relative"
+                      >
                         <img
                           src={artist.avatarUrl}
                           alt={artist.displayName}
-                          className="w-full h-full object-cover"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                         />
-                      </div>
+                      </Link>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between gap-2">
-                          <h3 className="text-base font-bold text-white group-hover:text-[#D4AF37] transition-colors truncate">
-                            {artist.displayName}
-                          </h3>
+                          <Link
+                            to={`/artiest/${artist.id}`}
+                            className="text-base font-bold text-white group-hover:text-[#D4AF37] transition-colors truncate hover:underline flex items-center gap-1.5"
+                          >
+                            <span>{artist.displayName}</span>
+                            {artist.verified && (
+                              <span title="Geverifieerd">
+                                <span className="inline-block w-4 h-4 rounded-full bg-[#D4AF37] text-black text-[9px] font-black text-center leading-4">✓</span>
+                              </span>
+                            )}
+                          </Link>
                           {artist.logoUrl && (
                             <img
                               src={artist.logoUrl}
@@ -500,9 +516,16 @@ export default function MuziekApp() {
                           )}
                         </div>
                         <p className="text-xs text-white/50 mt-0.5">{artist.genre}</p>
-                        <p className="text-[11px] text-[#D4AF37] mt-0.5">
-                          {artist.followersCount?.toLocaleString()} volgers
-                        </p>
+                        <div className="flex items-center gap-2 mt-1">
+                          <p className="text-[11px] text-[#D4AF37]">
+                            {artist.followersCount?.toLocaleString('nl-NL')} volgers
+                          </p>
+                          {isClaimable && (
+                            <span className="px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-semibold border border-emerald-500/30">
+                              Claimbaar
+                            </span>
+                          )}
+                        </div>
                       </div>
                     </div>
 
@@ -511,18 +534,26 @@ export default function MuziekApp() {
                     </p>
                   </div>
 
-                  <div className="pt-4 border-t border-white/5 flex items-center justify-between">
-                    <span className="text-xs text-white/40">{artistTracks.length} tracks</span>
-                    {artistTracks.length > 0 && (
-                      <Button
-                        size="sm"
-                        onClick={() => playQueue(artistTracks, 0)}
-                        className="bg-[#D4AF37]/15 hover:bg-[#D4AF37] text-[#D4AF37] hover:text-black border border-[#D4AF37]/30 text-xs font-semibold rounded-xl"
-                      >
-                        <Play className="w-3.5 h-3.5 mr-1 fill-current" />
-                        Speel Tracks
-                      </Button>
-                    )}
+                  <div className="pt-4 border-t border-white/5 flex items-center justify-between gap-2">
+                    <Link
+                      to={`/artiest/${artist.id}`}
+                      className="text-xs font-semibold text-white/60 hover:text-[#D4AF37] transition-colors"
+                    >
+                      Bekijk Profiel &rarr;
+                    </Link>
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs text-white/40">{artistTracks.length} tracks</span>
+                      {artistTracks.length > 0 && (
+                        <Button
+                          size="sm"
+                          onClick={() => playQueue(artistTracks, 0)}
+                          className="bg-[#D4AF37]/15 hover:bg-[#D4AF37] text-[#D4AF37] hover:text-black border border-[#D4AF37]/30 text-xs font-semibold rounded-xl"
+                        >
+                          <Play className="w-3.5 h-3.5 mr-1 fill-current" />
+                          Speel
+                        </Button>
+                      )}
+                    </div>
                   </div>
                 </div>
               );

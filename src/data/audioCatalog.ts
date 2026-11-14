@@ -1,4 +1,4 @@
-import type { Track, User, Playlist } from '@/types';
+import type { Track, User, Playlist, VerificationRequest } from '@/types';
 
 function generateDeterministicWaveform(seedStr: string): number[] {
   let hash = 0;
@@ -23,18 +23,18 @@ function generateDeterministicWaveform(seedStr: string): number[] {
 export const zheavenzyArtists: User[] = [
   {
     id: 'zheavenzy',
-    email: 'info@zheavenzy.one',
+    email: 'info@zheavenzy.com',
     username: 'zheavenzy',
-    displayName: 'Zheavenzy Records',
-    bio: 'Het toonaangevende creatieve muzieklabel en collectief. Thuisbasis van Jamal Drenthe, Askylon, Rowu, Youandi, Raka VW, AR, Le3, Noddy North, Shawn Basterd, H.E.G., Andreea Comandaru en LVL BiBi.',
+    displayName: 'Zheavenzy',
+    bio: 'Het officiële platenlabel van Zheavenzy Records. De muzikale thuisbasis van Jamal Drenthe, Askylon, Rowu, Youandi, Raka VW, AR, Le3, Noddy North, Shawn Basterd, H.E.G. (High Educated Gangster), Andreea Comandaru en LVL BiBi. Vernieuwende sounds in Hip-Hop, Urban, R&B, Trap en Electronic.',
     avatarUrl: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400&h=400&fit=crop',
     bannerUrl: 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=1400&h=450&fit=crop',
-    role: 'admin',
+    role: 'user',
     plan: 'label',
     verified: true,
-    genre: 'Label, Hip Hop, Urban, Electronic, R&B',
-    location: 'Amsterdam',
-    website: 'https://zheavenzy.one',
+    genre: 'Record Label • Urban / Hip-Hop / Electronic / R&B',
+    location: 'Amsterdam / Internationaal',
+    website: 'https://zheavenzy.com',
     signedArtistIds: [
       'jamal-drenthe',
       'askylon',
@@ -53,7 +53,7 @@ export const zheavenzyArtists: User[] = [
     followingCount: 12,
     tracksCount: 25,
     createdAt: '2024-01-01T00:00:00Z',
-    updatedAt: '2026-03-01T00:00:00Z',
+    updatedAt: '2024-12-15T00:00:00Z',
     socials: {
       instagram: 'zheavenzy',
       youtube: 'zheavenzyrecords',
@@ -66,260 +66,312 @@ export const zheavenzyArtists: User[] = [
     email: 'js.drenthe@gmail.com',
     username: 'jamal-drenthe',
     displayName: 'Jamal Drenthe',
-    bio: 'Executive Producer en Artiest bij Zheavenzy. Bekend om vernieuwende trap producties, diepe 808s, futuristische melodieën en authentieke hip hop anthems.',
-    avatarUrl: '/jd-avatar.png',
+    bio: 'Artiest & Muziekproducent bij Zheavenzy. Oprichter van CloudiAudi. Bekend om vernieuwende trap producties, diepe 808s, futuristische melodieën en filmische instrumentalen.',
+    avatarUrl: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=400&h=400&fit=crop',
     bannerUrl: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=1400&h=450&fit=crop',
-    logoUrl: '/jdlogo-dark-transparent.png',
-    website: 'https://www.jamaldrenthe.com',
     role: 'admin',
     plan: 'artiest',
     verified: true,
     labelId: 'zheavenzy',
-    labelName: 'Zheavenzy Records',
-    genre: 'Trap, Hip Hop, Electronic',
+    labelName: 'Zheavenzy',
+    genre: 'Trap / Hip-Hop / Electronic',
     location: 'Nederland',
     followersCount: 18500,
     followingCount: 64,
-    tracksCount: 20,
+    tracksCount: 3,
     createdAt: '2024-01-01T00:00:00Z',
-    updatedAt: '2026-03-01T00:00:00Z',
+    updatedAt: '2024-12-15T00:00:00Z',
     socials: {
       instagram: 'jamaldrenthe',
       youtube: 'jamaldrenthe',
       tiktok: 'jamaldrenthe',
+      x: 'jamaldrenthe',
     },
   },
   {
     id: 'askylon',
-    email: 'askylon@zheavenzy.one',
+    email: 'askylon@zheavenzy.com',
     username: 'askylon',
     displayName: 'Askylon',
-    bio: 'Pionier in Melodic Trap en Cyberwave soundscapes. Emotionele synths, zware basslines en futuristische verhaallijnen.',
+    bio: 'Zheavenzy Artist. Pionier in Melodic Trap & Cyberwave soundscapes. Emotionele synths, zware basslines en futuristische storytelling.',
     avatarUrl: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&h=400&fit=crop',
     bannerUrl: 'https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=1400&h=450&fit=crop',
     role: 'user',
     plan: 'artiest',
     verified: true,
     labelId: 'zheavenzy',
-    labelName: 'Zheavenzy Records',
-    genre: 'Melodic Trap, Cyberwave',
+    labelName: 'Zheavenzy',
+    genre: 'Melodic Trap / Cyberwave',
     location: 'Nederland',
     followersCount: 14200,
     followingCount: 45,
     tracksCount: 2,
     createdAt: '2024-02-10T10:00:00Z',
-    updatedAt: '2026-03-01T14:00:00Z',
+    updatedAt: '2024-12-10T14:00:00Z',
+    socials: {
+      instagram: 'askylon.music',
+      youtube: 'askylonofficial',
+      tiktok: 'askylon',
+    },
   },
   {
     id: 'rowu',
-    email: 'rowu@zheavenzy.one',
+    email: 'rowu@zheavenzy.com',
     username: 'rowu',
     displayName: 'Rowu',
-    bio: 'Rauwe straatpoëzie, onstuitbare dynamiek en meedogenloze flows op harde producties.',
+    bio: 'Zheavenzy Artist. Rauwe straatpoëzie, onstuitbare energie en meedogenloze flows. Brengt pure realiteit en harde beats samen.',
     avatarUrl: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop',
     bannerUrl: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1400&h=450&fit=crop',
     role: 'user',
     plan: 'artiest',
     verified: true,
     labelId: 'zheavenzy',
-    labelName: 'Zheavenzy Records',
-    genre: 'Dutch Rap, Drill, Trap',
+    labelName: 'Zheavenzy',
+    genre: 'Dutch Rap / Drill / Trap',
     location: 'Rotterdam',
     followersCount: 11800,
     followingCount: 38,
     tracksCount: 2,
     createdAt: '2024-03-01T12:00:00Z',
-    updatedAt: '2026-03-01T09:00:00Z',
+    updatedAt: '2024-12-05T09:00:00Z',
+    socials: {
+      instagram: 'rowu_official',
+      tiktok: 'rowumusic',
+    },
   },
   {
     id: 'youandi',
-    email: 'youandi@zheavenzy.one',
+    email: 'youandi@zheavenzy.com',
     username: 'youandi',
     displayName: 'Youandi',
-    bio: 'Zwoele R&B vocalen, nachtelijke soul sferen en melodieën vol emotie.',
+    bio: 'Zheavenzy Artist. Zwoele R&B vocalen, nachtelijke soul sferen en betoverende melodieën die onder je huid kruipen.',
     avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=400&fit=crop',
     bannerUrl: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=1400&h=450&fit=crop',
     role: 'user',
     plan: 'artiest',
     verified: true,
     labelId: 'zheavenzy',
-    labelName: 'Zheavenzy Records',
-    genre: 'R&B, Soul, Neo-Soul',
+    labelName: 'Zheavenzy',
+    genre: 'R&B / Soul / Neo-Soul',
     location: 'Amsterdam',
     followersCount: 16900,
     followingCount: 52,
     tracksCount: 2,
     createdAt: '2024-03-15T10:00:00Z',
-    updatedAt: '2026-03-01T15:00:00Z',
+    updatedAt: '2024-12-08T15:00:00Z',
+    socials: {
+      instagram: 'youandi.sounds',
+      youtube: 'youandiofficial',
+      tiktok: 'youandi_vibes',
+    },
   },
   {
     id: 'raka-vw',
-    email: 'rakavw@zheavenzy.one',
+    email: 'rakavw@zheavenzy.com',
     username: 'raka-vw',
     displayName: 'Raka VW',
-    bio: 'Trap anthems, snelle punchlines en high energy optredens uit de residentie.',
+    bio: 'Zheavenzy Artist. Trap anthems, snelle punchlines en high-octane energie. Representing de nieuwe golf van urban trap.',
     avatarUrl: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&h=400&fit=crop',
     bannerUrl: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1400&h=450&fit=crop',
     role: 'user',
     plan: 'artiest',
     verified: true,
     labelId: 'zheavenzy',
-    labelName: 'Zheavenzy Records',
-    genre: 'Trap, Street Rap',
+    labelName: 'Zheavenzy',
+    genre: 'Trap / Street Rap',
     location: 'Den Haag',
     followersCount: 9400,
     followingCount: 29,
     tracksCount: 2,
     createdAt: '2024-04-01T14:00:00Z',
-    updatedAt: '2026-03-01T11:00:00Z',
+    updatedAt: '2024-12-01T11:00:00Z',
+    socials: {
+      instagram: 'raka_vw',
+      tiktok: 'raka.vw',
+    },
   },
   {
     id: 'ar',
-    email: 'ar@zheavenzy.one',
+    email: 'ar@zheavenzy.com',
     username: 'ar',
     displayName: 'AR',
-    bio: 'Scherpzinnige teksten, messcherpe timing en internationale club anthems.',
+    bio: 'Zheavenzy Artist. Scherpzinnige teksten, razor-sharp delivery en internationale club anthems met onmiskenbare groove.',
     avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop',
     bannerUrl: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=1400&h=450&fit=crop',
     role: 'user',
     plan: 'artiest',
     verified: true,
     labelId: 'zheavenzy',
-    labelName: 'Zheavenzy Records',
-    genre: 'Hip Hop, Club, Urban',
+    labelName: 'Zheavenzy',
+    genre: 'Hip-Hop / Club / Urban',
     location: 'Amsterdam',
     followersCount: 13100,
     followingCount: 41,
     tracksCount: 2,
     createdAt: '2024-04-15T09:00:00Z',
-    updatedAt: '2026-03-01T16:00:00Z',
+    updatedAt: '2024-12-07T16:00:00Z',
+    socials: {
+      instagram: 'ar.music',
+      tiktok: 'ar_sound',
+    },
   },
   {
     id: 'le3',
-    email: 'le3@zheavenzy.one',
+    email: 'le3@zheavenzy.com',
     username: 'le3',
     displayName: 'Le3',
-    bio: 'Melodische new wave, autotune soundscapes en dromerige sferen.',
+    bio: 'Zheavenzy Artist. Melodische new wave, autotune pionier en atmosferische vibes die je meenemen naar een andere dimensie.',
     avatarUrl: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=400&h=400&fit=crop',
     bannerUrl: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1400&h=450&fit=crop',
     role: 'user',
     plan: 'artiest',
     verified: true,
     labelId: 'zheavenzy',
-    labelName: 'Zheavenzy Records',
-    genre: 'New Wave, Cloud Rap',
+    labelName: 'Zheavenzy',
+    genre: 'New Wave / Melodic Rap / Cloud Rap',
     location: 'Utrecht',
     followersCount: 10500,
     followingCount: 36,
     tracksCount: 2,
     createdAt: '2024-05-01T15:00:00Z',
-    updatedAt: '2026-03-01T18:00:00Z',
+    updatedAt: '2024-12-09T18:00:00Z',
+    socials: {
+      instagram: 'le3_wav',
+      tiktok: 'le3music',
+    },
   },
   {
     id: 'noddy-north',
-    email: 'noddynorth@zheavenzy.one',
+    email: 'noddynorth@zheavenzy.com',
     username: 'noddy-north',
     displayName: 'Noddy North',
-    bio: 'Noordelijke cadans gecombineerd met afrobeat en UK drill crossover.',
+    bio: 'Zheavenzy Artist. Noordelijke cadence gecombineerd met afrobeat en UK drill crossovers. Dansbaar, krachtig en meeslepend.',
     avatarUrl: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=400&h=400&fit=crop',
     bannerUrl: 'https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=1400&h=450&fit=crop',
     role: 'user',
     plan: 'artiest',
     verified: true,
     labelId: 'zheavenzy',
-    labelName: 'Zheavenzy Records',
-    genre: 'Afro-Fusion, UK Drill',
+    labelName: 'Zheavenzy',
+    genre: 'Afro-Fusion / UK Drill / Urban',
     location: 'Groningen',
     followersCount: 12300,
     followingCount: 48,
     tracksCount: 2,
     createdAt: '2024-05-15T11:00:00Z',
-    updatedAt: '2026-03-01T13:00:00Z',
+    updatedAt: '2024-12-11T13:00:00Z',
+    socials: {
+      instagram: 'noddy.north',
+      youtube: 'noddynorth',
+      tiktok: 'noddynorth',
+    },
   },
   {
     id: 'shawn-basterd',
-    email: 'shawnbasterd@zheavenzy.one',
+    email: 'shawnbasterd@zheavenzy.com',
     username: 'shawn-basterd',
     displayName: 'Shawn Basterd',
-    bio: 'Cinematische western hip hop, duistere gitaren en rauwe anthems.',
+    bio: 'Zheavenzy Artist. Rebel van het label. Hardstyle trap, industrial basslines en ongefilterde lyrics vol adrenaline.',
     avatarUrl: 'https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?w=400&h=400&fit=crop',
     bannerUrl: 'https://images.unsplash.com/photo-1465847899084-d164df4dedc6?w=1400&h=450&fit=crop',
     role: 'user',
     plan: 'artiest',
     verified: true,
     labelId: 'zheavenzy',
-    labelName: 'Zheavenzy Records',
-    genre: 'Dark Trap, Western Rap',
+    labelName: 'Zheavenzy',
+    genre: 'Industrial Trap / Hardstyle / Rap',
     location: 'Eindhoven',
-    followersCount: 8900,
-    followingCount: 22,
+    followersCount: 8700,
+    followingCount: 24,
     tracksCount: 2,
-    createdAt: '2024-06-01T10:00:00Z',
-    updatedAt: '2026-03-01T12:00:00Z',
+    createdAt: '2024-06-01T16:00:00Z',
+    updatedAt: '2024-12-04T12:00:00Z',
+    socials: {
+      instagram: 'shawnbasterd',
+      tiktok: 'shawn.basterd',
+    },
   },
   {
     id: 'heg',
-    email: 'heg@zheavenzy.one',
+    email: 'heg@zheavenzy.com',
     username: 'heg',
-    displayName: 'H.E.G.',
-    bio: 'High Educated Gangster. Conceptuele rap, zakelijk inzicht en diepe intellectuele lyrics.',
+    displayName: 'H.E.G. (High Educated Gangster)',
+    bio: 'Zheavenzy Artist. High Educated Gangster. Filosofie meets street reality. Scherpe intellectuele lyrics op donkere boombap, trap en drill beats.',
     avatarUrl: 'https://images.unsplash.com/photo-1528892952291-009c663ce843?w=400&h=400&fit=crop',
-    bannerUrl: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1400&h=450&fit=crop',
+    bannerUrl: 'https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?w=1400&h=450&fit=crop',
     role: 'user',
     plan: 'artiest',
     verified: true,
     labelId: 'zheavenzy',
-    labelName: 'Zheavenzy Records',
-    genre: 'Conscious Rap, Boom Bap, Trap',
+    labelName: 'Zheavenzy',
+    genre: 'Conscious Rap / Street Philosophy / Boombap',
     location: 'Amsterdam',
     followersCount: 15400,
-    followingCount: 56,
+    followingCount: 33,
     tracksCount: 2,
-    createdAt: '2024-06-15T16:00:00Z',
-    updatedAt: '2026-03-01T17:00:00Z',
+    createdAt: '2024-06-15T10:00:00Z',
+    updatedAt: '2024-12-06T15:00:00Z',
+    socials: {
+      instagram: 'heg_official',
+      youtube: 'heghigheducated',
+      tiktok: 'heg_gangster',
+    },
   },
   {
     id: 'andreea-comandaru',
-    email: 'andreea@zheavenzy.one',
+    email: 'andreea@zheavenzy.com',
     username: 'andreea-comandaru',
     displayName: 'Andreea Comandaru',
-    bio: 'Klassiek geschoolde vocaliste met elektronische pop producties en etherische sferen.',
-    avatarUrl: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&h=400&fit=crop',
-    bannerUrl: 'https://images.unsplash.com/photo-1511192336575-5a79af67a629?w=1400&h=450&fit=crop',
+    bio: 'Zheavenzy Artist. Betoverende vocalen, krachtige pop-anthems en akoestische storytelling. De vrouwelijke stem van het Zheavenzy label.',
+    avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=400&fit=crop',
+    bannerUrl: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=1400&h=450&fit=crop',
     role: 'user',
     plan: 'artiest',
     verified: true,
     labelId: 'zheavenzy',
-    labelName: 'Zheavenzy Records',
-    genre: 'Art Pop, Electronic, Cinematic',
-    location: 'Internationaal',
+    labelName: 'Zheavenzy',
+    genre: 'Pop / Acoustic / Vocal R&B',
+    location: 'Amsterdam',
     followersCount: 21300,
-    followingCount: 60,
+    followingCount: 71,
     tracksCount: 2,
-    createdAt: '2024-07-01T11:00:00Z',
-    updatedAt: '2026-03-01T14:30:00Z',
+    createdAt: '2024-07-01T12:00:00Z',
+    updatedAt: '2024-12-12T17:00:00Z',
+    socials: {
+      instagram: 'andreea.comandaru',
+      youtube: 'andreeacomandaru',
+      tiktok: 'andreea_music',
+    },
   },
   {
     id: 'lvl-bibi',
-    email: 'bibi@zheavenzy.one',
+    email: 'lvlbibi@zheavenzy.com',
     username: 'lvl-bibi',
     displayName: 'LVL BiBi',
-    bio: 'Hyperpop energie, catchy hooks en een uitgesproken visuele esthetiek.',
-    avatarUrl: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop',
-    bannerUrl: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=1400&h=450&fit=crop',
+    bio: 'Zheavenzy Artist. Fierce female power, sensuele melodieën, hypnotiserende trap & urban flow. Met haar herkenbare sound en charismatische uitstraling tilt LVL BiBi de vrouwelijke energie in de scene naar een heel nieuw level.',
+    avatarUrl: '/artists/lvl-bibi.jpg',
+    bannerUrl: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1400&h=450&fit=crop',
     role: 'user',
     plan: 'artiest',
-    verified: true,
+    verified: false,
+    verificationStatus: 'unverified',
+    isClaimed: false,
     labelId: 'zheavenzy',
-    labelName: 'Zheavenzy Records',
-    genre: 'Hyperpop, Glitch, Future Bass',
-    location: 'Amsterdam',
-    followersCount: 17800,
-    followingCount: 74,
+    labelName: 'Zheavenzy',
+    genre: 'Melodic Urban / Trap Pop / R&B',
+    location: 'Amsterdam / Nederland',
+    followersCount: 16800,
+    followingCount: 48,
     tracksCount: 2,
-    createdAt: '2024-07-15T13:00:00Z',
-    updatedAt: '2026-03-01T16:45:00Z',
-  },
+    createdAt: '2024-07-15T14:00:00Z',
+    updatedAt: '2024-12-15T18:00:00Z',
+    socials: {
+      instagram: 'lvl.bibi',
+      youtube: 'lvlbibi',
+      tiktok: 'lvlbibi_official',
+      x: 'lvlbibi',
+    },
+  }
 ];
 
 export const zheavenzyTracks: Track[] = [
@@ -1199,10 +1251,168 @@ export const zheavenzyPlaylists: Playlist[] = [
   },
 ];
 
+// Hydrate artists with updates persisted in localStorage
+if (typeof window !== "undefined") {
+  try {
+    const saved = localStorage.getItem("zheavenzy_artists_v2") || localStorage.getItem("cloudiaudi_users");
+    if (saved) {
+      const parsed = JSON.parse(saved) as User[];
+      for (const p of parsed) {
+        const idx = zheavenzyArtists.findIndex((u) => u.id === p.id);
+        if (idx !== -1) {
+          zheavenzyArtists[idx] = { ...zheavenzyArtists[idx], ...p };
+        } else {
+          zheavenzyArtists.push(p);
+        }
+      }
+    }
+  } catch {
+    // Ignore
+  }
+}
+
+const artistAliases: Record<string, string> = {
+  "lvlbibi": "lvl-bibi",
+  "lvl_bibi": "lvl-bibi",
+  "bibi": "lvl-bibi",
+  "lvl-bibi": "lvl-bibi",
+  "jamal": "jamal-drenthe",
+  "jamaldrenthe": "jamal-drenthe",
+  "jamal_drenthe": "jamal-drenthe",
+  "jamal-drenthe": "jamal-drenthe",
+  "andreea": "andreea-comandaru",
+  "andreeacomandaru": "andreea-comandaru",
+  "andreea-comandaru": "andreea-comandaru",
+  "heg": "heg",
+  "high-educated-gangster": "heg",
+  "shawn": "shawn-basterd",
+  "shawnbasterd": "shawn-basterd",
+  "shawn-basterd": "shawn-basterd",
+  "noddynorth": "noddy-north",
+  "noddy-north": "noddy-north",
+  "rakavw": "raka-vw",
+  "raka-vw": "raka-vw",
+  "zheavenzy": "zheavenzy",
+  "zheavenzyrecords": "zheavenzy",
+};
+
 export function getArtistById(id: string): User | undefined {
-  return zheavenzyArtists.find((a) => a.id === id || a.username === id);
+  if (!id) return undefined;
+  const lower = id.toLowerCase().trim();
+  const canonicalId = artistAliases[lower] || lower;
+  return zheavenzyArtists.find(
+    (a) =>
+      a.id.toLowerCase() === canonicalId ||
+      a.username.toLowerCase() === canonicalId ||
+      a.id.toLowerCase() === lower ||
+      a.username.toLowerCase() === lower
+  );
+}
+
+export function getArtistsByLabel(labelId: string = "zheavenzy"): User[] {
+  const norm = labelId.toLowerCase();
+  return zheavenzyArtists.filter(
+    (u) =>
+      u.id !== "zheavenzy" &&
+      (u.labelId?.toLowerCase() === norm ||
+       u.labelName?.toLowerCase().includes("zheavenzy"))
+  );
 }
 
 export function getTrackById(id: string): Track | undefined {
   return zheavenzyTracks.find((t) => t.id === id);
 }
+
+// Verification & Claim Persistence
+export const getVerificationRequests = (): VerificationRequest[] => {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = localStorage.getItem("zheavenzy_verifications") || localStorage.getItem("cloudiaudi_verifications");
+    if (raw) return JSON.parse(raw);
+  } catch {
+    // fallback
+  }
+  return [];
+};
+
+export const saveVerificationRequest = (data: Partial<VerificationRequest>): VerificationRequest => {
+  const existing = getVerificationRequests();
+  const newReq: VerificationRequest = {
+    id: data.id || "req_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+    userId: data.userId || "user_guest",
+    userEmail: data.userEmail || "",
+    userName: data.userName || data.legalName || "Aanvrager",
+    userAvatar: data.userAvatar || "/artists/lvl-bibi.jpg",
+    artistId: data.artistId,
+    artistName: data.artistName,
+    legalName: data.legalName || "",
+    docType: data.docType || "paspoort",
+    docNumber: data.docNumber,
+    docUrl: data.docUrl || "",
+    proofUrl: data.proofUrl,
+    notes: data.notes,
+    status: "pending",
+    submittedAt: new Date().toISOString(),
+  };
+
+  const updated = [newReq, ...existing.filter((r) => r.id !== newReq.id)];
+  if (typeof window !== "undefined") {
+    localStorage.setItem("zheavenzy_verifications", JSON.stringify(updated));
+    localStorage.setItem("cloudiaudi_verifications", JSON.stringify(updated));
+
+    // Update target artist verificationStatus to pending
+    if (data.artistId) {
+      const art = getArtistById(data.artistId);
+      if (art) {
+        art.verificationStatus = "pending";
+        art.verificationLegalName = data.legalName;
+        art.verificationDocType = data.docType;
+        art.verificationDocUrl = data.docUrl;
+        art.verificationSubmittedAt = new Date().toISOString();
+        localStorage.setItem("zheavenzy_artists_v2", JSON.stringify(zheavenzyArtists));
+        localStorage.setItem("cloudiaudi_users", JSON.stringify(zheavenzyArtists));
+      }
+    }
+  }
+  return newReq;
+};
+
+export const updateVerificationRequest = (
+  id: string,
+  status: "approved" | "rejected",
+  rejectionReason?: string
+): boolean => {
+  const existing = getVerificationRequests();
+  const idx = existing.findIndex((r) => r.id === id);
+  if (idx === -1) return false;
+
+  const req = existing[idx];
+  req.status = status;
+  req.reviewedAt = new Date().toISOString();
+  if (status === "rejected" && rejectionReason) {
+    req.rejectionReason = rejectionReason;
+  }
+
+  if (typeof window !== "undefined") {
+    localStorage.setItem("zheavenzy_verifications", JSON.stringify(existing));
+    localStorage.setItem("cloudiaudi_verifications", JSON.stringify(existing));
+
+    if (req.artistId) {
+      const art = getArtistById(req.artistId);
+      if (art) {
+        if (status === "approved") {
+          art.verified = true;
+          art.verificationStatus = "verified";
+          art.isClaimed = true;
+        } else {
+          art.verified = false;
+          art.verificationStatus = "rejected";
+          art.verificationRejectionReason = rejectionReason;
+        }
+        localStorage.setItem("zheavenzy_artists_v2", JSON.stringify(zheavenzyArtists));
+        localStorage.setItem("cloudiaudi_users", JSON.stringify(zheavenzyArtists));
+      }
+    }
+  }
+  return true;
+};

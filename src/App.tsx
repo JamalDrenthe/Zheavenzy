@@ -23,12 +23,20 @@ import Notificaties from './pages/Notificaties'
 import MuziekApp from './pages/MuziekApp'
 import UploadTrack from './pages/UploadTrack'
 import TrackDetail from './pages/TrackDetail'
+import ArtistProfile from './pages/ArtistProfile'
 
 function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
+        {/* Dedicated Artist Profile Page */}
+        <Route path="/artiest/:id" element={<ArtistProfile />} />
+        <Route path="/artiesten/:id" element={<ArtistProfile />} />
+        <Route path="/user/:id" element={<ArtistProfile />} />
+        <Route path="/app/artiest/:id" element={<ArtistProfile />} />
+        <Route path="/app/artist/:id" element={<ArtistProfile />} />
+
         {/* Zheavenzy Music & Streaming App */}
         <Route path="/app" element={<MuziekApp />} />
         <Route path="/muziek" element={<Navigate to="/app" replace />} />

@@ -230,26 +230,39 @@ export default function Artiesten() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {zheavenzyArtists.slice(0, 8).map((artist) => {
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {zheavenzyArtists.filter((a) => a.id !== 'zheavenzy').map((artist) => {
               const artistTracks = tracks.filter((t) => t.userId === artist.id)
+              const isClaimable = !artist.isClaimed && (artist.verificationStatus === 'unverified' || !artist.verified)
+
               return (
                 <div
                   key={artist.id}
-                  className="p-5 rounded-2xl bg-neutral-900/50 border border-white/10 hover:border-[#D4AF37]/50 transition-all flex flex-col justify-between"
+                  className="p-5 rounded-2xl bg-neutral-900/50 border border-white/10 hover:border-[#D4AF37]/50 transition-all flex flex-col justify-between group"
                 >
                   <div>
                     <div className="flex items-center gap-3 mb-3">
-                      <div className="w-12 h-12 rounded-xl overflow-hidden ring-1 ring-white/15 bg-black/60 flex items-center justify-center flex-shrink-0">
+                      <Link
+                        to={`/artiest/${artist.id}`}
+                        className="w-12 h-12 rounded-xl overflow-hidden ring-1 ring-white/15 group-hover:ring-[#D4AF37] bg-black/60 flex items-center justify-center shrink-0 transition-all"
+                      >
                         <img
                           src={artist.avatarUrl}
                           alt={artist.displayName}
-                          className="w-full h-full object-cover"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                         />
-                      </div>
+                      </Link>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between gap-1.5">
-                          <p className="text-sm font-bold text-white truncate">{artist.displayName}</p>
+                          <Link
+                            to={`/artiest/${artist.id}`}
+                            className="text-sm font-bold text-white truncate hover:text-[#D4AF37] transition-colors hover:underline flex items-center gap-1"
+                          >
+                            <span>{artist.displayName}</span>
+                            {artist.verified && (
+                              <span className="text-[#D4AF37] font-bold text-xs" title="Geverifieerd">✓</span>
+                            )}
+                          </Link>
                           {artist.logoUrl && (
                             <img
                               src={artist.logoUrl}
@@ -261,21 +274,36 @@ export default function Artiesten() {
                         <p className="text-[11px] text-white/50 truncate mt-0.5">{artist.genre}</p>
                       </div>
                     </div>
-                    <p className="text-xs text-white/60 line-clamp-2 leading-relaxed mb-4">
+                    <p className="text-xs text-white/60 line-clamp-3 leading-relaxed mb-4">
                       {artist.bio}
                     </p>
                   </div>
 
-                  {artistTracks.length > 0 && (
-                    <Button
-                      size="sm"
-                      onClick={() => playQueue(artistTracks, 0)}
-                      className="w-full bg-[#D4AF37]/15 hover:bg-[#D4AF37] text-[#D4AF37] hover:text-black border border-[#D4AF37]/30 text-xs font-semibold rounded-xl"
-                    >
-                      <Play className="w-3.5 h-3.5 mr-1 fill-current" />
-                      Speel ({artistTracks.length})
-                    </Button>
-                  )}
+                  <div className="pt-3 border-t border-white/5 space-y-2">
+                    <div className="flex items-center justify-between">
+                      <Link
+                        to={`/artiest/${artist.id}`}
+                        className="text-xs font-semibold text-[#D4AF37] hover:underline"
+                      >
+                        Bekijk Profiel &rarr;
+                      </Link>
+                      {isClaimable && (
+                        <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-semibold border border-emerald-500/30">
+                          Claimbaar
+                        </span>
+                      )}
+                    </div>
+                    {artistTracks.length > 0 && (
+                      <Button
+                        size="sm"
+                        onClick={() => playQueue(artistTracks, 0)}
+                        className="w-full bg-[#D4AF37]/15 hover:bg-[#D4AF37] text-[#D4AF37] hover:text-black border border-[#D4AF37]/30 text-xs font-semibold rounded-xl"
+                      >
+                        <Play className="w-3.5 h-3.5 mr-1 fill-current" />
+                        Speel Tracks ({artistTracks.length})
+                      </Button>
+                    )}
+                  </div>
                 </div>
               )
             })}
