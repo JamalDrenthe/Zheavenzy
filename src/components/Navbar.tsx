@@ -47,10 +47,9 @@ function isItemActive(item: NavItem, pathname: string) {
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
-  const [openDropdown, setOpenDropdown] = useState<string | null>(null)
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null)
   const location = useLocation()
-  const navRef = useRef<HTMLElement>(null)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
   const { user, logout, notifications } = usePlatform()
   const unread = notifications.filter((n) => !n.read).length
 
@@ -58,180 +57,43 @@ export default function Navbar() {
   if (prevPath !== location.pathname) {
     setPrevPath(location.pathname)
     setMobileOpen(false)
-    setOpenDropdown(null)
     setMobileExpanded(null)
   }
 
   useEffect(() => {
-    const onClickOutside = (e: MouseEvent) => {
-      if (navRef.current && !navRef.current.contains(e.target as Node)) {
-        setOpenDropdown(null)
-      }
-    }
-    document.addEventListener('mousedown', onClickOutside)
-    return () => document.removeEventListener('mousedown', onClickOutside)
-  }, [])
-
-  useEffect(() => {
-    document.body.style.overflow = mobileOpen ? 'hidden' : ''
-    return () => {
-      document.body.style.overflow = ''
-    }
-  }, [mobileOpen])
-
-  const linkClass = (active: boolean) =>
-    `text-sm font-medium tracking-wide uppercase transition-colors duration-200 ${
-      active ? 'text-[#D4AF37]' : 'text-white/70 hover:text-white'
-    }`
+    if (!mobileOpen) return;
+    const dismiss = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      setMobileOpen(false);
+      menuButtonRef.current?.focus();
+    };
+    document.addEventListener("keydown", dismiss);
+    return () => document.removeEventListener("keydown", dismiss);
+  }, [mobileOpen]);
 
   return (
-    <header ref={navRef} className="fixed top-0 left-0 w-full z-50 bg-[#050505] border-b border-white/10 shadow-lg shadow-black/40">
-      <nav className="max-w-7xl mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
+    <header className="fixed top-0 left-0 w-full z-50 bg-[#050505] border-b border-white/10 shadow-lg shadow-black/40">
+      <nav className="max-w-7xl mx-auto px-6 md:px-12 h-20 flex items-center justify-between" aria-label="Hoofdnavigatie">
         {/* Logo */}
-        <Link to="/" className="flex items-center">
+        <Link to="/" className="flex items-center" onClick={() => setMobileOpen(false)}>
           <Logo size={42} />
         </Link>
 
-        {/* Desktop Nav */}
-        <div className="hidden lg:flex items-center gap-7">
-          {navItems.map((item) =>
-            item.children ? (
-              <div key={item.label} className="relative">
-                <button
-                  type="button"
-                  onClick={() => setOpenDropdown(openDropdown === item.label ? null : item.label)}
-                  className={`flex items-center gap-1.5 py-2 ${linkClass(isItemActive(item, location.pathname))}`}
-                  aria-expanded={openDropdown === item.label}
-                  aria-haspopup="true"
-                >
-                  {item.label}
-                  <ChevronDown
-                    className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                      openDropdown === item.label ? 'rotate-180' : ''
-                    }`}
-                  />
-                </button>
-
-                {openDropdown === item.label && (
-                  <div className="absolute top-full left-0 pt-2 w-72">
-                    <div className="rounded-xl bg-[#111111] border border-white/15 shadow-2xl shadow-black overflow-hidden">
-                      {item.children.map((child) => (
-                        <Link
-                          key={child.href}
-                          to={child.href}
-                          className={`block px-5 py-3.5 border-b border-white/5 last:border-0 transition-colors duration-150 ${
-                            location.pathname === child.href
-                              ? 'bg-[#D4AF37]/15 text-[#D4AF37]'
-                              : 'text-white/75 hover:bg-white/10 hover:text-white'
-                          }`}
-                        >
-                          <span className="block text-sm font-semibold">{child.label}</span>
-                          {child.desc && (
-                            <span className="block text-xs text-white/45 mt-0.5">{child.desc}</span>
-                          )}
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-            ) : (
-              <Link key={item.href} to={item.href!} className={linkClass(isItemActive(item, location.pathname))}>
-                {item.label}
-              </Link>
-            )
-          )}
-
-          {/* Dedicated App Button */}
-          <Link
-            to="/app"
-            className={`px-4 py-2 rounded-full text-xs font-bold tracking-wider uppercase flex items-center gap-2 transition-all duration-200 border ${
-              location.pathname.startsWith('/app')
-                ? 'bg-[#D4AF37] text-black border-[#D4AF37] shadow-[0_0_20px_rgba(212,175,55,0.4)]'
-                : 'bg-white/5 hover:bg-[#D4AF37]/15 text-[#D4AF37] border-[#D4AF37]/40 hover:border-[#D4AF37] shadow-sm'
-            }`}
-          >
-            <Radio className="w-3.5 h-3.5 animate-pulse text-current" />
-            <span>App</span>
-          </Link>
-
-          <Link
-            to={user ? '/dashboard' : '/login'}
-            className="flex items-center gap-2 text-sm font-medium tracking-wide uppercase text-white/70 hover:text-white transition-colors"
-          >
-            {user ? (
-              user.avatar ? (
-                <img src={user.avatar} alt={user.name} className="w-5 h-5 rounded-full object-cover border border-[#D4AF37]" />
-              ) : (
-                <LayoutDashboard className="w-4 h-4 text-[#D4AF37]" />
-              )
-            ) : (
-              <LogIn className="w-4 h-4 text-[#D4AF37]" />
-            )}
-            <span>{user ? 'Dashboard' : 'Inloggen'}</span>
-            {user?.isAdmin && (
-              <span className="px-1.5 py-0.5 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[#D4AF37] text-[9px] font-bold tracking-wider uppercase flex items-center gap-0.5">
-                <Crown className="w-2.5 h-2.5" /> Admin
-              </span>
-            )}
-          </Link>
-          {user && (
-            <Link
-              to="/notificaties"
-              className="relative flex items-center text-white/70 hover:text-white transition-colors"
-              aria-label="Notificaties"
-            >
-              <Bell className="w-4 h-4 text-[#D4AF37]" />
-              {unread > 0 && (
-                <span className="absolute -top-1.5 -right-2 bg-[#D4AF37] text-[#050505] text-[9px] font-bold rounded-full min-w-4 h-4 flex items-center justify-center px-1">
-                  {unread}
-                </span>
-              )}
-            </Link>
-          )}
-          {user && (
-            <button
-              type="button"
-              onClick={logout}
-              className="flex items-center gap-1.5 text-sm font-medium tracking-wide uppercase text-white/50 hover:text-white transition-colors"
-            >
-              <LogOut className="w-4 h-4 text-[#D4AF37]" />
-              Uitloggen
-            </button>
-          )}
-          <Link to="/lidmaatschap" className="btn-gold text-sm glow-gold">
-            Word Lid
-          </Link>
-        </div>
-
-        {/* Mobile Actions: Direct App Button + Menu Toggle */}
-        <div className="flex items-center gap-3 lg:hidden">
-          <Link
-            to="/app"
-            className={`px-3 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase flex items-center gap-1.5 transition-all ${
-              location.pathname.startsWith('/app')
-                ? 'bg-[#D4AF37] text-black shadow-[0_0_15px_rgba(212,175,55,0.4)]'
-                : 'bg-[#D4AF37]/20 text-[#D4AF37] border border-[#D4AF37]/50'
-            }`}
-          >
-            <Radio className="w-3.5 h-3.5" />
-            <span>App</span>
-          </Link>
-
-          <button
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className="text-[#D4AF37] p-2"
-            aria-label="Toggle menu"
-            aria-expanded={mobileOpen}
-          >
-            {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
-        </div>
+        <button
+          ref={menuButtonRef}
+          type="button"
+          onClick={() => setMobileOpen((open) => !open)}
+          className="text-[#D4AF37] p-2 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D4AF37]"
+          aria-label="Menu"
+          aria-expanded={mobileOpen}
+          aria-controls="zheavenzy-navigation"
+        >
+          {mobileOpen ? <X className="w-6 h-6" aria-hidden="true" /> : <Menu className="w-6 h-6" aria-hidden="true" />}
+        </button>
       </nav>
 
-      {/* Mobile Menu */}
       {mobileOpen && (
-        <div className="lg:hidden bg-[#050505] border-t border-white/10 max-h-[calc(100vh-80px)] overflow-y-auto">
+        <nav id="zheavenzy-navigation" aria-label="Pagina’s en account" className="bg-[#050505] border-t border-white/10 max-h-[calc(100dvh-5rem)] overflow-y-auto md:absolute md:right-8 md:top-full md:w-[26rem] md:max-w-[calc(100vw-4rem)] md:rounded-b-2xl md:border md:shadow-2xl">
           <div className="flex flex-col px-8 py-6">
             {/* Featured App Banner in Mobile Drawer */}
             <Link
@@ -277,6 +139,7 @@ export default function Navbar() {
                         <Link
                           key={child.href}
                           to={child.href}
+                          onClick={() => setMobileOpen(false)}
                           className={`py-2.5 px-3 text-base rounded-md transition-colors ${
                             location.pathname === child.href
                               ? 'text-[#D4AF37] font-semibold bg-[#D4AF37]/10'
@@ -293,6 +156,7 @@ export default function Navbar() {
                 <Link
                   key={item.href}
                   to={item.href!}
+                          onClick={() => setMobileOpen(false)}
                   className={`py-4 text-lg font-medium uppercase tracking-wide border-b border-white/10 transition-colors ${
                     isItemActive(item, location.pathname) ? 'text-[#D4AF37]' : 'text-white/80'
                   }`}
@@ -303,6 +167,7 @@ export default function Navbar() {
             )}
             <Link
               to={user ? '/dashboard' : '/login'}
+                          onClick={() => setMobileOpen(false)}
               className="py-4 text-lg font-medium uppercase tracking-wide border-b border-white/10 text-white/80 flex items-center justify-between"
             >
               <div className="flex items-center gap-2">
@@ -326,6 +191,7 @@ export default function Navbar() {
             {user && (
               <Link
                 to="/notificaties"
+                          onClick={() => setMobileOpen(false)}
                 className="py-4 text-lg font-medium uppercase tracking-wide border-b border-white/10 text-white/80 flex items-center gap-2"
               >
                 <Bell className="w-5 h-5 text-[#D4AF37]" />
@@ -340,18 +206,22 @@ export default function Navbar() {
             {user && (
               <button
                 type="button"
-                onClick={logout}
+                onClick={() => {
+                  setMobileOpen(false)
+                  logout()
+                }}
                 className="py-4 text-lg font-medium uppercase tracking-wide border-b border-white/10 text-white/80 flex items-center gap-2 text-left"
               >
                 <LogOut className="w-5 h-5 text-[#D4AF37]" />
                 Uitloggen
               </button>
             )}
-            <Link to="/lidmaatschap" className="btn-gold mt-6 text-center">
+            <Link to="/lidmaatschap"
+                          onClick={() => setMobileOpen(false)} className="btn-gold mt-6 text-center">
               Word Lid
             </Link>
           </div>
-        </div>
+        </nav>
       )}
     </header>
   )
